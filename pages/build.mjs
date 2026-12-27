@@ -17,7 +17,7 @@ const head = (l, path, up, title, desc, img, c, more = '') => `<!doctype html>
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${BASE}img/${img}.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2a14 14 0 0 0 0 28z' fill='%23d8452c'/%3E%3Cpath d='M18 2a14 14 0 0 1 0 28z' fill='%232f7f88'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="${up}page.css">${more}
-</head>`
+<script>/* visit count (GoatCounter, no cookies): page path, title, referring site and screen width only */if(location.hostname==="nishida-s-08.github.io"&&!navigator.webdriver&&self===top)navigator.sendBeacon("https://nsamurai.goatcounter.com/count?"+new URLSearchParams({p:location.pathname,t:document.title,r:document.referrer.split(/[?#]/)[0],s:screen.width,rnd:Math.random().toString(36).slice(2)}))</script></head>`
 const cards = (l, up, list) => `<ul class="row">${list.map((v) => `<li><a href="${up + dir(l) + v.id}/"><img src="${up}img/${v.id}.jpg" alt="" width="1200" height="900" loading="lazy"><span>${v[l].q}</span></a></li>`).join('')}</ul>`
 for (const l of L) { const u = UI[l], o = l === 'en' ? 'ja' : 'en'
   for (const v of THINGS) { const c = v[l], up = l === 'ja' ? '../../' : '../', path = v.id + '/', out = `${OUT}/${dir(l)}${path}`; fs.mkdirSync(out, { recursive: true }); urls.push(BASE + dir(l) + path)

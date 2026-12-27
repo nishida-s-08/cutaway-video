@@ -53,3 +53,5 @@ node make.mjs           # out.mp4
 The examples are `lock`, `moka`, `zipper` (Japanese captions) and `musicbox` (its tune is worked out from the pins on the cylinder).
 
 [日本語の説明](README.ja.md) · MIT licence
+
+The hosted page counts visits with [GoatCounter](https://www.goatcounter.com/): page path, title, referring site and screen width, without cookies. Copies you host yourself are not counted.

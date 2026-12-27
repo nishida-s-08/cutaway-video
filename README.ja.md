@@ -40,3 +40,5 @@ cp -R cutaway-video/skills/cutaway-video ~/.claude/skills/
 - 向いているのは、動く部品のある道具や機械です。人・動物・風景には向きません
 
 エージェントを使わずに見本を動かす手順は [英語の説明](README.md#try-an-example-without-an-agent) にあります。MIT ライセンスです。
+
+公開しているページでは、訪問数を [GoatCounter](https://www.goatcounter.com/) で数えています。送るのはページの場所と題名、どのサイトから来たか、画面の幅だけで、Cookie は使いません。ご自分で置いたページは数えません。
