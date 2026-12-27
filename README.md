@@ -31,7 +31,7 @@ You can ask in your own language. The narration follows it.
 
 ## What to expect
 
-The moka pot, the zip and the music box were made by Claude Code agents that had only this skill and one question. Each took 12 to 15 minutes, with five to seven rounds of looking and fixing. Since then I changed the skill where they reported trouble, and drew the videos again with the newer version.
+The moka pot, the zip and the music box were made by Claude Code agents that were given only this skill, one question, and a request to judge their own frames harshly. Each took 12 to 15 minutes, with five to seven rounds of looking and fixing. Since then I changed the skill where they reported trouble, and drew the videos again with the newer version.
 
 - A 20 second video takes two to four minutes to draw on an M1 Pro, at 1080x1920 and 24 frames a second.
 - The voice is the macOS `say` command. Read Apple's terms before you publish a video with it, or use `--voice none` and add your own. On other systems the video has captions only.
