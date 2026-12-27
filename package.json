@@ -1,0 +1,7 @@
+{
+  "name": "cutaway-video",
+  "private": true,
+  "type": "module",
+  "scripts": { "pages": "node pages/build.mjs" },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "^0.187.0" }
+}

@@ -4,6 +4,8 @@
 
 ![Four videos side by side: a padlock, a moka pot, a zip and a music box, each opened up while a caption explains it](media/four.webp)
 
+[**Open the four cutaways in your browser**](https://nishida-s-08.github.io/cutaway-video/) and scroll through them.
+
 A skill for Claude Code, and for other agents that read `SKILL.md`. You ask one question. The agent works out the mechanism, writes five lines of narration, builds the object in code, looks at its own frames until they hold up, and exports a vertical video with voice and captions.
 
 - **No Blender, no stock models, no image files, no API keys.** Everything in the videos above is three.js code. You need Node, ffmpeg and Chrome.
