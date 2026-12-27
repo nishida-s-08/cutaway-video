@@ -1,0 +1,7 @@
+[
+  { "text": "How does a lock know its own key?", "scene": "ask" },
+  { "text": "Inside, five split pins hold the barrel still.", "scene": "pins" },
+  { "text": "The teeth of the key push the pins to new heights.", "scene": "insert" },
+  { "text": "With the right key, every split lands on the edge of the barrel.", "scene": "align" },
+  { "text": "Now nothing is in the way. The barrel turns, and the lock drops open.", "scene": "turn", "hold": 1.2 }
+]

@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000">
+<script type="importmap">{"imports":{"three":"/three/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three'
+import { LongExposure } from './long-exposure.js'
+import { softboxes } from './studio.js'
+import * as made from './scene.js'
+const { default: build, studio = {} } = made
+const { times, W, H, FPS, samples, captions } = await (await fetch('/job.json')).json()
+const r = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); r.setSize(W, H)
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#20262a')
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 200)
+softboxes(r, scene, studio.boxes, studio.room)
+const photo = new LongExposure(r, scene, { ...studio, shadowSize: studio.shadow ?? 2048 })
+const at = Object.fromEntries(times.map((v) => [v.scene, v]))
+const pose = build({ scene, cam, at, times, W, H })
+const out = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = out.getContext('2d'); document.body.append(out)
+
+// Captions: words for Latin text, phrases ending in 、 or 。 for Japanese, both cut to the width of the picture
+const size = Math.min(W, H) * 0.054, fontOf = (px) => `700 ${px}px "Hiragino Sans", "Noto Sans JP", "Avenir Next", "Segoe UI", sans-serif`, font = fontOf(size)
+function rows(text) { // measured at one fixed size, so small and large pictures break in the same places. Then the narrowest width that needs no extra line (Japanese: and no break inside a phrase)
+  g.font = fontOf(100); let w = W / size * 84, best = wrap(text, w); for (let i = 0; i < 40; i++) { w *= 0.98; const o = wrap(text, w); if (o.length > best.length || (/[\u3040-\u30ff]/.test(text) && o.slice(0, -1).some((x) => !/[、。！？]$/.test(x)))) break; best = o } return best
+}
+function wrap(text, max) {
+  const parts = /[\u3040-\u30ff\u4e00-\u9fff]/.test(text) ? text.match(/[^、。！？]+[、。！？]*/g) : text.split(/(?<= )/), o = ['']
+  for (const p of parts) { if (g.measureText(o.at(-1) + p).width <= max) o[o.length - 1] += p; else if (g.measureText(p).width <= max) o.push(p); else for (const c of p) { if (g.measureText(o.at(-1) + c).width > max) o.push(''); o[o.length - 1] += c } }
+  return o.map((x) => x.trim()).filter(Boolean)
+}
+window.draw = (t) => {
+  r.resetState(); photo.frame(cam, pose, t, { shutter: 0.5 / FPS, samples }); g.drawImage(r.domElement, 0, 0)
+  const line = captions && (times.find((v) => t < v.to) ?? times.at(-1)); if (!line) return
+  const L = rows(line.text), y0 = H * (H > W ? 0.8 : 0.88) - (L.length - 1) * size * 0.35
+  g.font = font; g.textAlign = 'center'; g.lineJoin = 'round'
+  L.forEach((row, n) => { const y = y0 + n * size * 1.38; g.lineWidth = size * 0.22; g.strokeStyle = 'rgba(12,18,22,.88)'; g.strokeText(row, W / 2, y); g.fillStyle = '#fff'; g.fillText(row, W / 2, y) })
+}
+window.send = async (from, to, quality = 0.96) => { for (let i = from; i < to; i++) { draw(i / FPS); const b = await new Promise((f) => out.toBlob(f, 'image/jpeg', quality)); await fetch('/frame', { method: 'POST', body: b }) } }
+window.ready = true
+</script>

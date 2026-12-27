@@ -1,0 +1,7 @@
+[
+  { "text": "How does a music box play a tune?", "scene": "ask", "hold": 0.4 },
+  { "text": "A wound-up spring turns a brass cylinder covered in pins.", "scene": "spring", "hold": 0.3 },
+  { "text": "Each pin lifts one steel tooth, then lets it go.", "scene": "pluck" },
+  { "text": "Long teeth ring low, and short teeth ring high.", "scene": "comb" },
+  { "text": "The pins are the tune, and every turn plays it again.", "scene": "tune", "hold": 1.8 }
+]

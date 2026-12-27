@@ -1,0 +1,7 @@
+[
+  { "text": "How does a moka pot push coffee upwards?", "scene": "ask" },
+  { "text": "The flame heats the water. Trapped air and steam swell, and press down.", "scene": "press" },
+  { "text": "The only way out is up the funnel, and through the ground coffee.", "scene": "funnel" },
+  { "text": "Still under pressure, it climbs the middle tube and spills over the top.", "scene": "climb" },
+  { "text": "Nothing pulls the coffee up. The steam below pushes it.", "scene": "answer", "hold": 1.2 }
+]

@@ -1,0 +1,4 @@
+[
+  { "text": "What happens inside the jar?", "scene": "ask" },
+  { "text": "A ball drops in, and comes to rest.", "scene": "drop", "hold": 0.8 }
+]
