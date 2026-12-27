@@ -10,7 +10,7 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{
 .text section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:60px 0;max-width:30rem}
 h1{font-size:clamp(38px,4.3vw,66px);line-height:1.06;font-weight:600;letter-spacing:-.025em;text-wrap:balance}h1+p{margin-top:26px;font-size:1.1em}
 h2{font-size:clamp(25px,2.1vw,33px);line-height:1.2;font-weight:600;letter-spacing:-.012em;margin-bottom:16px;text-wrap:balance}
-html[lang=ja] :is(h1,h2){line-height:1.35;letter-spacing:0;word-break:auto-phrase}html[lang=ja] h1{font-size:clamp(32px,3.5vw,54px)}html[lang=ja] h2{font-size:clamp(22px,1.8vw,28px)}
+h1 span{display:inline-block}html[lang=ja] :is(h1,h2){line-height:1.35;letter-spacing:0;word-break:auto-phrase}html[lang=ja] h1{font-size:clamp(32px,3.5vw,54px)}html[lang=ja] h2{font-size:clamp(22px,1.8vw,28px)}
 .hint{margin-top:34px;color:var(--accent);font-size:16px}
 .more{padding:110px clamp(20px,4.5vw,72px) 90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:44px 64px;position:relative;z-index:2;background:var(--bg)}.more h2{font-size:23px}.more p{color:var(--dim)}
 .others{padding:0 clamp(20px,4.5vw,72px) 80px;background:var(--bg);position:relative;z-index:2}.others h2{margin-bottom:24px}
