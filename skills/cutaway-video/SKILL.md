@@ -17,6 +17,12 @@ Talk to the user, and write the narration, in the user's language.
 Five lines, 20 to 25 seconds in all. `{ "text": "...", "scene": "name", "hold": 0.4 }`, each scene name used once. `hold` is optional: seconds of quiet after the line. Give the last line 1 to 1.5.
 - Line 1 asks the question over the whole object, already moving. Lines 2 to 4 show one event each. Line 5 comes back to the whole object and answers.
 - One line = one thing to see. Aim for 10 words, 14 at most: a caption row holds about 22 letters and three rows cover the picture. Japanese: 28 characters at most, in phrases of up to 15 that end in 、 or 。, because captions break there.
+- Write what happens, in order, the way you would say it to one person: who or what moves, then what that causes. Each line follows from the one before it.
+  - Every line has a subject and a verb. Not "Inside, a Y shape." but "Pulling the slider bends the two rows apart."
+  - Name the thing, not "it" or "the other side". Call the same part by the same word in every line.
+  - Show a part first, name it after. Skip any term the viewer does not need.
+  - The last line says the last thing that happens. No summary ("so that is why..."), no moral, no clever turn of phrase.
+  - Read it aloud once. If someone hearing it for the first time would have to stop and think, rewrite it.
 - Before you write, work out the real mechanism in numbers: which part touches which, how far each one travels, what stops it. Derive positions from those numbers in code, so parts meet because they must, not because you nudged them. For parts that must fit into each other, export their outlines and check in node that they never overlap (`scene.js` can be imported there if `document` is used only inside `build`).
 - Facts you are not sure of go in the final report, marked "please check".
 
