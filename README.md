@@ -18,7 +18,14 @@ A skill for Claude Code, and for other agents that read `SKILL.md`. You ask one 
 npx skills add nishida-s-08/cutaway-video
 ```
 
-or, without that tool, for Claude Code:
+or, inside Claude Code:
+
+```
+/plugin marketplace add nishida-s-08/cutaway-video
+/plugin install cutaway-video@cutaway-video
+```
+
+or copy the folder yourself:
 
 ```sh
 git clone https://github.com/nishida-s-08/cutaway-video

@@ -18,7 +18,14 @@ Claude Code など、`SKILL.md` を読むエージェントで使えます。し
 npx skills add nishida-s-08/cutaway-video
 ```
 
-このコマンドを使わない場合（Claude Code）：
+Claude Code の中で入れる場合：
+
+```
+/plugin marketplace add nishida-s-08/cutaway-video
+/plugin install cutaway-video@cutaway-video
+```
+
+フォルダを自分で写す場合：
 
 ```sh
 git clone https://github.com/nishida-s-08/cutaway-video

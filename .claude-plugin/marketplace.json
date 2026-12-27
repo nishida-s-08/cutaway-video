@@ -1,0 +1,34 @@
+{
+  "name": "cutaway-video",
+  "owner": {
+    "name": "nishida-s-08",
+    "url": "https://github.com/nishida-s-08"
+  },
+  "metadata": {
+    "description": "Ask how something works and get a short 3D cutaway video: narration, a three.js scene with real-looking materials, voice, captions and an mp4"
+  },
+  "plugins": [
+    {
+      "name": "cutaway-video",
+      "description": "Ask how something works and get a short 3D cutaway video: narration, a three.js scene with real-looking materials, voice, captions and an mp4",
+      "author": {
+        "name": "nishida-s-08"
+      },
+      "homepage": "https://nishida-s-08.github.io/cutaway-video/",
+      "repository": "https://github.com/nishida-s-08/cutaway-video",
+      "license": "MIT",
+      "keywords": [
+        "video",
+        "three.js",
+        "3d",
+        "explainer-video",
+        "cutaway"
+      ],
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/cutaway-video"
+      ]
+    }
+  ]
+}
