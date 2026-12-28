@@ -8,7 +8,7 @@
 
 A skill for Claude Code, and for other agents that read `SKILL.md`. You ask one question. The agent works out the mechanism, writes five lines of narration, builds the object in code, looks at its own frames until they hold up, and exports a vertical video with voice and captions.
 
-- **No Blender, no stock models, no image files, no API keys.** Everything in the videos above is three.js code. You need Node, ffmpeg and Chrome.
+- **No Blender, no stock models, no image files, no API keys.** Everything in the four videos above is three.js code. You need Node, ffmpeg and Chrome.
 - **It looks photographed.** Each frame is drawn 48 times with the light, the lens and the time moved a little. That part is its own project, [long-exposure](https://github.com/nishida-s-08/long-exposure), with a [live demo](https://nishida-s-08.github.io/long-exposure/).
 - **The parts really meet.** The skill makes the agent start from numbers: which part touches which, and how far each one travels. In the zip, a script checked that the teeth never overlap.
 
@@ -36,7 +36,22 @@ Then ask:
 
 > Make a cutaway video: how does a ballpoint pen click?
 
+or, with a model of your own:
+
+> Make a cutaway video from pump.stl. The rotor turns and the vanes slide out.
+
 You can ask in your own language. The narration follows it.
+
+## From your own STL file
+
+![An air cylinder cut open: air comes in from below, pushes the piston up, and a spring brings it back](media/cylinder.webp)
+
+Every part of this cylinder comes from one STL file with 19 parts in it. Only the stand, the pipe and the air were added in code. three.js can hide half of a model with a clipping plane, but then solid metal looks like an empty shell. Here the triangles themselves are cut, part by part, and each cut is closed.
+
+- It reads STL, binary or text. It does not read STEP. Export the assembly as one STL file.
+- An STL file has no names, colours or movement. The agent gets a table of the parts and asks you what moves.
+- The file is read on your computer and not uploaded by the scripts. Your agent sees the table and the pictures it draws.
+- So far I have tested it with models I made myself, not with a wide range of CAD exports. If a part comes out wrong, an [issue](https://github.com/nishida-s-08/cutaway-video/issues) helps.
 
 ## What to expect
 
@@ -57,7 +72,7 @@ node make.mjs --sheet   # sheet.jpg, one small frame per second, in a few second
 node make.mjs           # out.mp4
 ```
 
-The examples are `lock`, `moka`, `zipper` (Japanese captions) and `musicbox` (its tune is worked out from the pins on the cylinder).
+The examples are `lock`, `moka`, `zipper` (Japanese captions), `musicbox` (its tune is worked out from the pins on the cylinder) and `cylinder` (from an STL file; before `make.mjs`, run `node make-part.mjs && node import-stl.mjs part.stl y x`).
 
 [日本語の説明](README.ja.md) · MIT licence
 

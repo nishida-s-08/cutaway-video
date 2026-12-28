@@ -5,12 +5,12 @@
     "url": "https://github.com/nishida-s-08"
   },
   "metadata": {
-    "description": "Ask how something works and get a short 3D cutaway video: narration, a three.js scene with real-looking materials, voice, captions and an mp4"
+    "description": "Ask how something works, or hand over an STL file, and get a short 3D cutaway video: narration, a three.js scene with real-looking materials, voice, captions and an mp4"
   },
   "plugins": [
     {
       "name": "cutaway-video",
-      "description": "Ask how something works and get a short 3D cutaway video: narration, a three.js scene with real-looking materials, voice, captions and an mp4",
+      "description": "Ask how something works, or hand over an STL file, and get a short 3D cutaway video: narration, a three.js scene with real-looking materials, voice, captions and an mp4",
       "author": {
         "name": "nishida-s-08"
       },

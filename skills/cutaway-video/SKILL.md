@@ -1,17 +1,17 @@
 ---
 name: cutaway-video
-description: Make a short 3D cutaway video that shows how something works, from one question ("how does a lock know its key?"). Writes five lines of narration, builds the object in three.js, renders it with soft light and real materials, adds voice and captions, and exports an mp4. Use when asked for a 3D explainer, a cutaway, or a "how it works" video of an object, a machine, a product or a process. Not for editing footage, talking heads or realistic people.
+description: Make a short 3D cutaway video that shows how something works, from one question ("how does a lock know its key?") or from the user's own STL file. Writes five lines of narration, builds the object in three.js, renders it with soft light and real materials, adds voice and captions, and exports an mp4. Use when asked for a 3D explainer, a cutaway, or a "how it works" video of an object, a machine, a product or a process. Not for editing footage, talking heads or realistic people.
 ---
 
 # Cutaway video: one question in, one 3D video out
 
-No stock models, no Blender. You write the scene as code; `long-exposure.js` draws each frame 48 times with the light, lens and time moved a little, which is what makes it look photographed.
+No stock models, no Blender. If the user has a 3D file of the thing, read "From an STL file" below first. Otherwise you write the scene as code; `long-exposure.js` draws each frame 48 times with the light, lens and time moved a little, which is what makes it look photographed.
 Talk to the user, and write the narration, in the user's language.
 
 ## Before you start
 1. Check: `node -v` (20 or later), `ffmpeg -version`, and that Google Chrome is installed. If something is missing, name it and stop. Do not install programs yourself.
 2. Make a folder `cutaway-<topic>/` in the working directory and copy everything in this skill's `template/` into it (if the name is taken, add `_2`). Never edit `template/`. Run `npm install` there (three and puppeteer-core).
-3. Read one example, the nearest to your subject: `examples/lock/` (a mechanism in a flat cut), `examples/moka/` (a round thing cut open, water, steam, flames), `examples/zipper/` (cloth, many equal parts, Japanese captions), `examples/musicbox/` (gears, a sound that follows the picture). They are the quality to aim for.
+3. Read one example, the nearest to your subject: `examples/lock/` (a mechanism in a flat cut), `examples/moka/` (a round thing cut open, water, steam, flames), `examples/zipper/` (cloth, many equal parts, Japanese captions), `examples/musicbox/` (gears, a sound that follows the picture), `examples/cylinder/` (parts from an STL file, air). They are the quality to aim for.
 
 ## 1. The story: `story.json`
 Five lines, 20 to 25 seconds in all. `{ "text": "...", "scene": "name", "hold": 0.4 }`, each scene name used once. `hold` is optional: seconds of quiet after the line. Give the last line 1 to 1.5.
@@ -62,7 +62,7 @@ Every mesh needs `castShadow = receiveShadow = true` (not glass, water, flames o
 - To cut something open, make it in two halves at z = 0 and slide the front one away on screen. This one move explains more than any caption. The cut face is light in colour, with a thin rim of the outside material.
   - Flat things: a slab with the hollow in its outline.
   - Round things: write the wall as a closed loop of `[radius, height]`, then `turned(loop, { half: 'back' })`, `turned(loop, { half: 'front' })` and `cutFace(loop)`. The template does it. Curves need 15 points or more, or they look faceted.
-  - No clipping planes: they leave paper-thin shells.
+  - No clipping planes: they leave paper-thin shells. (`import-stl.mjs` cuts the triangles themselves and closes the cut.)
 - Water in a cut vessel: a flat front face just behind the cut (z = -0.012, opacity 0.65, darker toward the bottom), a half ring for the surface, a thin bright line where they meet. Derive all levels from one number, the volume that has moved.
 - A long thing that runs past (a belt, a zip, a tape): keep the working part still at the origin and let the rest flow by. Rows of equal parts: `InstancedMesh`, with `frustumCulled = false`.
 - A part that bends: morph targets, they work with `look`. Fast shaking: 30 Hz or more, the motion blur draws it.
@@ -71,6 +71,23 @@ Every mesh needs `castShadow = receiveShadow = true` (not glass, water, flames o
 - Put the object somewhere: a bench, a wall, a shelf. Large plain surfaces need planks, tiles or a seam. Run the table and the wall well past the picture, or black gaps show when the camera moves.
 - Never place two faces at the same depth. Leave 0.01.
 - Only three itself can be imported (nothing from `examples/jsm`).
+
+### From an STL file
+For something the user has designed: `import-stl.mjs` cuts every part through the middle and closes the cuts, `parts-in-scene.js` puts them in the scene. Read `examples/cylinder/`.
+```
+node import-stl.mjs part.stl y z     # cut square to y, z points up. Writes parts.js and prints a table of the parts
+```
+- **STL only.** For STEP, IGES or a CAD program's own format, ask the user to export an assembly as one STL file, in the assembled position, binary, fine. Do not install a converter.
+- Choose the up axis so that a long thing stands upright, because the picture is tall. The longest side becomes 4 units. The file's middle becomes the origin and `z = 0` is the cut.
+- The table lists the parts, largest first: corner, size, area of the cut. Match each number to a part by its size and place. If you cannot tell two apart, give them different bright colours, draw a still and look, or ask the user. An STL file has no names, colours or movement: **ask the user what moves, how far, and what drives it.** Do not guess for a real product.
+- `import data from './parts.js'`, then `place(data.parts[2], { skin: look.painted('#8b979b'), cut: look.milled('#a3adb0'), back: still, front })`. `back` and `front` are groups. Slide `front` away to open the thing. A moving part goes in its own group: move the group.
+- Give neighbouring parts different cut colours, or the picture is one grey area. Leave the part the story is about whole (`back` and `front` both its own group): a piston and its rings read better uncut.
+- Millimetres to the scene: `(value - data.middle[n]) * data.scale`, with n = 0, 1, 2 for the picture's x, y, z. Use the sizes in the file for every distance.
+- A spring: scale its group along its axis from the end that stands still. It squeezes the wire a little too, which only shows close up.
+- A part that turns about an axis lying in the picture (a screw on its side) leaves the cutting plane as it turns: use `spinner`, which cuts it again for each angle. One that turns about z can turn with its group.
+- "NOT CLOSED" or "CUT BROKEN" in the table: that part has gaps, and its cut may be missing. Draw it, and if it shows, ask for a better export. Parts that share an edge may come as one.
+- Everything the STL lacks (a stand, a pipe, air, oil) you build as usual.
+- The file may be confidential. Never upload it, commit it or copy it anywhere but the working folder, and say in the report that `parts.js` contains the shape.
 
 ### Camera
 Start wide, move in for lines 2 to 4, come back for line 5. Ease between shots over about 1.2 s while the line begins. Always drift a little (1 to 2 degrees over a shot). `fov` 25 to 35. Focus on the part being talked about; `aperture` about 1% of the distance to it. On a tall picture keep the subject in the upper three quarters: the captions sit at 80% of the height.

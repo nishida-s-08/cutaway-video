@@ -1,0 +1,7 @@
+[
+  { "text": "How does air move this steel rod up and down?", "scene": "ask" },
+  { "text": "Air comes in through a hole in the bottom of the cylinder.", "scene": "in" },
+  { "text": "The air presses on the piston, and the piston pushes the rod up.", "scene": "push" },
+  { "text": "Two rubber rings around the piston stop the air from leaking past.", "scene": "rings" },
+  { "text": "When the air is let out, the spring pushes the piston down.", "scene": "back", "hold": 1.4 }
+]
